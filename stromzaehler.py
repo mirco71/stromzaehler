@@ -156,7 +156,10 @@ def main():
 
     link=Link(qos,retain)
     for sig in (signal.SIGTERM,signal.SIGINT): signal.signal(sig,lambda *_:link.stop.set())
-    client=mqtt.Client(client_id=m['client_id'],protocol=mqtt.MQTTv311)
+    try:  # paho-mqtt 2.x
+        client=mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,client_id=m['client_id'],protocol=mqtt.MQTTv311)
+    except AttributeError:  # paho-mqtt 1.x
+        client=mqtt.Client(client_id=m['client_id'],protocol=mqtt.MQTTv311)
     link.client=client
     if m.get('username'): client.username_pw_set(m['username'],m.get('password',''))
     # Ein LWT pro Verbindung: setzt nur den Gesamtstatus; die Zaehler-Status sind
