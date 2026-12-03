@@ -1,0 +1,14 @@
+[Unit]
+Description=SML Stromzaehler MQTT Gateway
+After=network.target
+[Service]
+Type=simple
+User=stromzaehler
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/stromzaehler
+ExecStart=/usr/bin/python3 /opt/stromzaehler/stromzaehler.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target
